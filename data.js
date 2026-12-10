@@ -19,7 +19,7 @@ const seatData = [
   {"name": "柳设军", "location": "C1-4", "note": "BUBENZER"},
   {"name": "肖雄", "location": "C1-5", "note": "三一海工"},
   {"name": "韩禹门", "location": "C1-6", "note": "浙江三港"},
-  
+
   {"name": "周东才", "location": "B2-1", "note": "三一海工"},
   {"name": "邓源", "location": "B2-2", "note": "苏州绿控"},
   {"name": "于云鹏", "location": "B2-3", "note": "三一海工"},
@@ -44,7 +44,7 @@ const seatData = [
   {"name": "周海华", "location": "C2-4", "note": "三一海工"},
   {"name": "杨国胜", "location": "C2-5", "note": "力士乐"},
   {"name": "荆钊", "location": "C2-6", "note": "旭阳工业"},
-  
+
   {"name": "宋志会", "location": "B3-1", "note": "柳州科尔特"},
   {"name": "田羽舟", "location": "B3-2", "note": "Volvo"},
   {"name": "金东锡", "location": "B3-3", "note": "格拉默"},
@@ -69,10 +69,10 @@ const seatData = [
   {"name": "蔡军", "location": "C3-4", "note": "柳州科尔特"},
   {"name": "曾斌", "location": "C3-5", "note": "广东富华"},
   {"name": "凌彧", "location": "C3-6", "note": "广东富华"},
-  
+
   {"name": "高成", "location": "B4-1", "note": "三一海工"},
   {"name": "雷亚雄", "location": "B4-2", "note": "长沙亚明"},
-  {"name": "雷胜初", "location": "B4-3", "note": "广东零壹（西门子）"},
+  {"name": "雷胜初", "location": "B4-3", "note": "广东零壹"},
   {"name": "易慰先", "location": "B4-4", "note": "易工品"},
   {"name": "张绍林", "location": "B4-5", "note": "长沙安瑞"},
   {"name": "刘靖", "location": "B4-6", "note": "三一海工"},
@@ -94,7 +94,7 @@ const seatData = [
   {"name": "李功军", "location": "C4-4", "note": "艾里逊"},
   {"name": "林浩", "location": "C4-5", "note": "上海松芝"},
   {"name": "谢迎蕾", "location": "C4-6", "note": "SEW"},
-  
+
   {"name": "胡远枫", "location": "B5-1", "note": "苏州绿控"},
   {"name": "黄少青", "location": "B5-2", "note": "上海瀚美"},
   {"name": "欧友成", "location": "B5-3", "note": "珠海机械厂"},
@@ -119,7 +119,7 @@ const seatData = [
   {"name": "邱娟", "location": "C5-4", "note": "三一海工"},
   {"name": "刘元振", "location": "C5-5", "note": "BUBENZER"},
   {"name": "周孟丰", "location": "C5-6", "note": "临沂银鑫"},
-  
+
   {"name": "李顺华", "location": "B6-1", "note": "长沙亚明"},
   {"name": "廖华伦", "location": "B6-2", "note": "珠海机械厂"},
   {"name": "陈章", "location": "B6-3", "note": "武汉宝钢"},
@@ -144,7 +144,7 @@ const seatData = [
   {"name": "杨光伟", "location": "C6-4", "note": "北京国基"},
   {"name": "陈衡", "location": "C6-5", "note": "连山鸿星"},
   {"name": "赵轶", "location": "C6-6", "note": "易工品"},
-  
+
   {"name": "段益中", "location": "B7-1", "note": "三一海工"},
   {"name": "杨欢林", "location": "B7-2", "note": "江苏泛洲"},
   {"name": "贾祥义", "location": "B7-3", "note": "邳州承鼎"},
@@ -169,7 +169,7 @@ const seatData = [
   {"name": "杨天送", "location": "C7-4", "note": "浙江三港"},
   {"name": "吕超勇", "location": "C7-5", "note": "长沙安瑞"},
   {"name": "宋子鹏", "location": "C7-6", "note": "三一海工"},
-  
+
   {"name": "朱阳春", "location": "B8-1", "note": "江苏上上"},
   {"name": "杨荣英", "location": "B8-2", "note": "柳州科尔特"},
   {"name": "陈小康", "location": "B8-3", "note": "华南中外"},
@@ -180,19 +180,20 @@ const seatData = [
   {"name": "陈典", "location": "B8-8", "note": "博大视野"},
   {"name": "刘洋", "location": "B8-9", "note": "KESSLER"},
   {"name": "钟丹枫", "location": "B8-10", "note": "广州嘉诺"},
-  {"name": "王泽琳", "location": "未分配", "note": "宁德时代"},
-  {"name": "纪莲惠", "location": "未分配", "note": "利维智能"},
-  {"name": "李根", "location": "未分配", "note": "山东泰金斯"},
-  {"name": "栾益成", "location": "未分配", "note": "湖南湘钢"},
-  {"name": "易文曲", "location": "未分配", "note": "浙江苏强格"},
-  {"name": "葛睿", "location": "未分配", "note": "广东零壹（西门子）"},
-  {"name": "严阳俊", "location": "未分配", "note": "长沙昊博"},
-  {"name": "吴志敏", "location": "未分配", "note": "北京国基"},
-  {"name": "刘安邦", "location": "未分配", "note": "卡拉罗"},
-  {"name": "王伟", "location": "未分配", "note": "中策橡胶"},
-  {"name": "吴正晃", "location": "未分配", "note": "长沙科美"},
-  {"name": "欧阳本秀", "location": "未分配", "note": "三一海工"},
-  
+
+  {"name": "王泽琳", "location": "A8-1", "note": "宁德时代"},
+  {"name": "纪莲惠", "location": "A8-2", "note": "利维智能"},
+  {"name": "李根", "location": "A8-3", "note": "山东泰金斯"},
+  {"name": "栾益成", "location": "A8-4", "note": "湖南湘钢"},
+  {"name": "易文曲", "location": "A8-5", "note": "浙江苏强格"},
+  {"name": "葛睿", "location": "A8-6", "note": "广东零壹"},
+  {"name": "严阳俊", "location": "A8-7", "note": "长沙昊博"},
+  {"name": "吴志敏", "location": "A8-8", "note": "北京国基"},
+  {"name": "刘安邦", "location": "A8-9", "note": "卡拉罗"},
+  {"name": "王伟", "location": "A8-10", "note": "中策橡胶"},
+  {"name": "吴正晃", "location": "A8-11", "note": "长沙科美"},
+  {"name": "欧阳本秀", "location": "A8-12", "note": "三一海工"},
+
   {"name": "陈超然", "location": "B9-1", "note": "益阳恒富"},
   {"name": "隋永强", "location": "B9-2", "note": "西门子"},
   {"name": "司学瑞", "location": "B9-3", "note": "西门子"},
@@ -203,7 +204,7 @@ const seatData = [
   {"name": "孙歌", "location": "B9-8", "note": "常州凯鹏"},
   {"name": "刘美辰", "location": "B9-9", "note": "长沙昊博"},
   {"name": "任驰", "location": "B9-10", "note": "上海川丰"},
-  
+
   {"name": "陆玲", "location": "B10-3", "note": "珠海市椿"},
   {"name": "吴涛", "location": "B10-4", "note": "威士伯"},
   {"name": "孙笑秋", "location": "B10-5", "note": "南高齿"},
@@ -212,23 +213,24 @@ const seatData = [
   {"name": "别 瑞", "location": "B10-8", "note": "上海南华"},
   {"name": "雷蕾", "location": "B10-9", "note": "常州凯鹏"},
   {"name": "陈超", "location": "B10-10", "note": "贵州轮胎"},
-  
+
   {"name": "招宽桥", "location": "B11-3", "note": "上海红箭"},
   {"name": "左权", "location": "B11-4", "note": "唯万科技"},
-  {"name": "雷裕超", "location": "B11-5", "note": "广东零壹（西门子）"},
+  {"name": "雷裕超", "location": "B11-5", "note": "广东零壹"},
   {"name": "王霞", "location": "B11-6", "note": "中山巨洋"},
   {"name": "秦欧喆", "location": "B11-7", "note": "派克汉尼汾"},
   {"name": "皮恒睿", "location": "B11-8", "note": "湖南卓特"},
   {"name": "高源", "location": "B11-9", "note": "临沂银鑫"},
   {"name": "薛雅丹", "location": "B11-10", "note": "珠海辰发"},
-  {"name": "王嘉祎", "location": "A8-1", "note": "北京国泰"},
-  {"name": "曾炳", "location": "A8-2", "note": "长沙安瑞"},
-  {"name": "石磊", "location": "A8-3", "note": "益阳恒富"},
-  {"name": "蔡李军", "location": "A8-4", "note": "康明斯"},
-  {"name": "罗登", "location": "A8-5", "note": "江苏恒立"},
-  {"name": "刘志峰", "location": "A8-6", "note": "广东富华"},
-  {"name": "杨光", "location": "A8-7", "note": "艾里逊"},
-  {"name": "蔡德呈", "location": "A8-8", "note": "湖南福事"},
-  {"name": "刘玲玲", "location": "A8-9", "note": "江苏吉茂"},
-  {"name": "李顺强", "location": "A8-10", "note": "沈阳伟宸"}
+
+  {"name": "王嘉祎", "location": "A9-1", "note": "北京国泰"},
+  {"name": "曾炳", "location": "A9-2", "note": "长沙安瑞"},
+  {"name": "石磊", "location": "A9-3", "note": "益阳恒富"},
+  {"name": "蔡李军", "location": "A9-4", "note": "康明斯"},
+  {"name": "罗登", "location": "A9-5", "note": "江苏恒立"},
+  {"name": "刘志峰", "location": "A9-6", "note": "广东富华"},
+  {"name": "杨光", "location": "A9-7", "note": "艾里逊"},
+  {"name": "蔡德呈", "location": "A9-8", "note": "湖南福事"},
+  {"name": "刘玲玲", "location": "A9-9", "note": "江苏吉茂"},
+  {"name": "李顺强", "location": "A9-10", "note": "沈阳伟宸"}
 ];
