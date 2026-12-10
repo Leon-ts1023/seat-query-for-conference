@@ -3,124 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>会议座位查询</title>
-  
-  <!-- 防缓存 Meta 标签 -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-
+  <title>会议座位查询</title>
   <style>
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: #f3f4f6;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-        "PingFang SC", "Microsoft YaHei", sans-serif;
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 16px; background: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: #fff;
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.08);
-    }
-    h1 { font-size: 22px; margin: 0 0 8px; text-align: center; color: #111827; }
+    .card { width: 100%; max-width: 420px; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+    h1 { font-size: 22px; margin: 0 0 8px; text-align: center; }
     .hint { color: #6b7280; font-size: 14px; text-align: center; margin: 0 0 18px; }
-    input {
-      width: 100%;
-      height: 48px;
-      font-size: 18px;
-      padding: 0 14px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      outline: none;
-      margin-bottom: 10px;
-      background: #fff;
-      color: #111827;
-    }
-    input:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37,99,235,.15);
-    }
-    button {
-      width: 100%;
-      height: 48px;
-      border: 0;
-      border-radius: 10px;
-      background: #2563eb;
-      color: #fff;
-      font-size: 18px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    input { width: 100%; height: 48px; font-size: 18px; padding: 0 14px; border: 1px solid #d1d5db; border-radius: 10px; outline: none; margin-bottom: 10px; background: #fff; }
+    input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+    button { width: 100%; height: 48px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 18px; font-weight: 600; cursor: pointer; }
     button:active { opacity: .85; }
-    #msg {
-      min-height: 22px;
-      margin-top: 12px;
-      color: #dc2626;
-      text-align: center;
-      font-size: 14px;
-    }
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(0,0,0,.45);
-    }
+    #msg { min-height: 22px; margin-top: 12px; color: #dc2626; text-align: center; font-size: 14px; }
+    .modal { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(0,0,0,.45); }
     .modal[hidden] { display: none; }
-    .modal-card {
-      width: 100%;
-      max-width: 360px;
-      background: #fff;
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,.25);
-    }
-    .big { font-size: 24px; font-weight: 700; margin-bottom: 10px; color: #111827; }
-    .location-box {
-      font-size: 32px; /* 如果位置编号太长，可以改小，比如 24px */
-      font-weight: 800;
-      color: #2563eb;
-      margin: 12px 0;
-      word-break: break-all;
-      line-height: 1.4;
-    }
+    .modal-card { width: 100%; max-width: 360px; background: #fff; border-radius: 16px; padding: 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+    .big { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+    .table { font-size: 36px; font-weight: 800; color: #2563eb; margin: 8px 0; word-break: break-all; line-height: 1.3; }
     .note { color: #6b7280; font-size: 14px; margin-top: 8px; }
-    .hit {
-      text-align: left;
-      padding: 12px;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      margin: 8px 0;
-      font-size: 15px;
-      line-height: 1.6;
-      color: #111827;
-    }
-    #closeBtn {
-      margin-top: 16px;
-      background: #111827;
-    }
+    .hit { text-align: left; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; margin: 8px 0; font-size: 15px; line-height: 1.6; }
+    #closeBtn { margin-top: 16px; background: #111827; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>会议座位查询</h1>
-    <p class="hint">请输入您的姓名查看具体位置</p>
+    <p class="hint">请输入姓名（英文名支持模糊搜索）</p>
     <input id="nameInput" type="text" placeholder="请输入姓名" autocomplete="off">
-    <input id="extraInput" type="text" placeholder="重名时填单位（可选）" autocomplete="off">
-    <button id="searchBtn">查询</button>
+    <input id="extraInput" type="text" placeholder="重名时填公司简称（可选）" autocomplete="off">
+    <button id="searchBtn">查询位置</button>
     <div id="msg"></div>
   </div>
 
@@ -131,8 +48,7 @@
     </div>
   </div>
 
-  <!-- 注意这里的版本号 v=1，如果以后更新 data.js，记得把这里改成 v=2, v=3... -->
-  <script src="data.js?v=1"></script>
+  <script src="data.js?v=2"></script> <!-- 注意：上线时如果改了 data.js，记得把 v=2 改成 v=3 -->
   <script>
     const nameInput = document.getElementById("nameInput");
     const extraInput = document.getElementById("extraInput");
@@ -148,6 +64,7 @@
     }
 
     function normalize(s) {
+      // 去除所有空格、转换为小写，彻底解决英文空格和大小写问题
       return String(s || "").replace(/\s+/g, "").toLowerCase();
     }
 
@@ -157,31 +74,28 @@
       });
     }
 
-    // 只查到 1 个人时的弹窗
     function showOne(p) {
       modalContent.innerHTML =
         '<div class="big">' + escapeHtml(p.name) + "</div>" +
-        "<div>您的位置编号是</div>" +
-        '<div class="location-box">' + escapeHtml(p.location || "未填写") + "</div>" +
-        (p.note ? '<div class="note">备注：' + escapeHtml(p.note) + "</div>" : "");
+        "<div>您的位置编号</div>" +
+        '<div class="table">' + escapeHtml(p.location || "未分配") + "</div>" +
+        (p.note ? '<div class="note">公司：' + escapeHtml(p.note) + "</div>" : "");
       modal.hidden = false;
     }
 
-    // 查到多个人（重名）时的列表弹窗
     function showMany(hits) {
       modalContent.innerHTML =
-        '<div class="big">找到 ' + hits.length + " 条同名记录</div>" +
-        '<div class="note" style="margin-bottom:12px;">请根据备注确认您的位置</div>' +
+        '<div class="big">找到 ' + hits.length + " 条匹配记录</div>" +
+        '<div class="note">请根据公司简称确认您的位置</div>' +
         hits.map(function (p) {
           return '<div class="hit"><b>' + escapeHtml(p.name) + "</b>：" +
-            escapeHtml(p.location || "未填写") +
-            (p.note ? '<br><span class="note">备注：' + escapeHtml(p.note) + "</span>" : "") +
+            escapeHtml(p.location || "未分配") +
+            (p.note ? '<br><span class="note">公司：' + escapeHtml(p.note) + "</span>" : "") +
             "</div>";
         }).join("");
       modal.hidden = false;
     }
 
-    // 核心查询逻辑
     function search() {
       msg.textContent = "";
       const q = normalize(nameInput.value);
@@ -193,9 +107,17 @@
         return;
       }
 
-      const base = seatData.filter(function (p) {
+      // 1. 先尝试精确匹配
+      let base = seatData.filter(function (p) {
         return normalize(p.name) === q;
       });
+
+      // 2. 模糊匹配：如果精确匹配没找到，判断输入的内容是否包含在人名中
+      if (base.length === 0) {
+        base = seatData.filter(function (p) {
+          return normalize(p.name).includes(q);
+        });
+      }
 
       if (base.length === 0) {
         msg.textContent = "未找到该姓名，请检查输入或联系工作人员";
@@ -205,10 +127,10 @@
       let hits = base;
       if (extra) {
         hits = base.filter(function (p) {
-          return normalize(p.note).indexOf(extra) !== -1;
+          return normalize(p.note).includes(extra);
         });
         if (hits.length === 0) {
-          msg.textContent = "姓名匹配，但备注不匹配，请检查";
+          msg.textContent = "姓名匹配，但公司简称不匹配，请检查";
           return;
         }
       }
@@ -221,18 +143,10 @@
     }
 
     searchBtn.addEventListener("click", search);
-    nameInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") search();
-    });
-    extraInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") search();
-    });
-    closeBtn.addEventListener("click", function () {
-      modal.hidden = true;
-    });
-    modal.addEventListener("click", function (e) {
-      if (e.target === modal) modal.hidden = true;
-    });
+    nameInput.addEventListener("keydown", function (e) { if (e.key === "Enter") search(); });
+    extraInput.addEventListener("keydown", function (e) { if (e.key === "Enter") search(); });
+    closeBtn.addEventListener("click", function () { modal.hidden = true; });
+    modal.addEventListener("click", function (e) { if (e.target === modal) modal.hidden = true; });
   </script>
 </body>
 </html>
