@@ -107,7 +107,7 @@ const seatData = [
   {"name": "刘占和", "location": "A5-4", "note": "广州朗琴"},
   {"name": "夏太辉", "location": "A5-5", "note": "上海宏英"},
   {"name": "杨荣", "location": "A5-6", "note": "南高齿"},
-  {"name": "王旭（川丰）", "location": "A5-7", "note": "上海川丰"},
+  {"name": "王旭", "location": "A5-7", "note": "上海川丰"},
   {"name": "陈世凡", "location": "A5-8", "note": "海南钰洲"},
   {"name": "梅杰", "location": "A5-9", "note": "宁波伟隆"},
   {"name": "王智", "location": "A5-10", "note": "道依茨"},
