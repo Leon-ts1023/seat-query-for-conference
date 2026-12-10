@@ -190,7 +190,7 @@ const seatData = [
   {"name": "吴志敏", "location": "未分配", "note": "北京国基"},
   {"name": "刘安邦", "location": "未分配", "note": "卡拉罗"},
   {"name": "王伟", "location": "未分配", "note": "中策橡胶"},
-  {"name": "吴正晃 文柱", "location": "未分配", "note": "长沙科美"},
+  {"name": "吴正晃", "location": "未分配", "note": "长沙科美"},
   {"name": "欧阳本秀", "location": "未分配", "note": "三一海工"},
   
   {"name": "陈超然", "location": "B9-1", "note": "益阳恒富"},
