@@ -119,7 +119,7 @@
     <h1>会议座位查询</h1>
     <p class="hint">请输入您的姓名查看具体位置</p>
     <input id="nameInput" type="text" placeholder="请输入姓名" autocomplete="off">
-    <input id="extraInput" type="text" placeholder="重名时填手机尾号/单位（可选）" autocomplete="off">
+    <input id="extraInput" type="text" placeholder="重名时填单位（可选）" autocomplete="off">
     <button id="searchBtn">查询</button>
     <div id="msg"></div>
   </div>
@@ -208,7 +208,7 @@
           return normalize(p.note).indexOf(extra) !== -1;
         });
         if (hits.length === 0) {
-          msg.textContent = "姓名匹配，但备注/尾号不匹配，请检查";
+          msg.textContent = "姓名匹配，但备注不匹配，请检查";
           return;
         }
       }
