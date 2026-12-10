@@ -34,7 +34,7 @@
 <body>
   <div class="card">
     <h1>会议座位查询</h1>
-    <p class="hint">请输入姓名（英文名支持模糊搜索）</p>
+    <p class="hint">请输入完整姓名（英文名支持简写）</p>
     <input id="nameInput" type="text" placeholder="请输入姓名" autocomplete="off">
     <input id="extraInput" type="text" placeholder="重名时填公司简称（可选）" autocomplete="off">
     <button id="searchBtn">查询位置</button>
@@ -48,7 +48,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=2"></script> <!-- 注意：上线时如果改了 data.js，记得把 v=2 改成 v=3 -->
+  <script src="data.js?v=4"></script> <!-- 注意版本号 -->
   <script>
     const nameInput = document.getElementById("nameInput");
     const extraInput = document.getElementById("extraInput");
@@ -63,9 +63,9 @@
       throw new Error("seatData missing");
     }
 
+    // 核心清洗：移除所有标点、空格，全部转小写
     function normalize(s) {
-      // 去除所有空格、转换为小写，彻底解决英文空格和大小写问题
-      return String(s || "").replace(/\s+/g, "").toLowerCase();
+      return String(s || "").replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, "").toLowerCase();
     }
 
     function escapeHtml(s) {
@@ -98,7 +98,8 @@
 
     function search() {
       msg.textContent = "";
-      const q = normalize(nameInput.value);
+      const rawInput = nameInput.value.trim();
+      const q = normalize(rawInput);
       const extra = normalize(extraInput.value);
 
       if (!q) {
@@ -107,20 +108,33 @@
         return;
       }
 
-      // 1. 先尝试精确匹配
+      // 1. 绝对精确匹配（中英文均适用）
       let base = seatData.filter(function (p) {
         return normalize(p.name) === q;
       });
 
-      // 2. 模糊匹配：如果精确匹配没找到，判断输入的内容是否包含在人名中
-      if (base.length === 0) {
+      // 2. 如果精确匹配没找到，且输入内容包含英文字母，才开启模糊匹配
+      if (base.length === 0 && /[a-zA-Z]/.test(rawInput)) {
+        // 2.1 双向包含匹配
         base = seatData.filter(function (p) {
-          return normalize(p.name).includes(q);
+          const n = normalize(p.name);
+          return n.includes(q) || q.includes(n);
         });
+
+        // 2.2 分词匹配
+        if (base.length === 0) {
+          const words = rawInput.toLowerCase().split(/\s+/).filter(w => w.length > 0);
+          if (words.length > 0) {
+            base = seatData.filter(function (p) {
+              const nameLower = String(p.name).toLowerCase();
+              return words.every(w => nameLower.includes(w));
+            });
+          }
+        }
       }
 
       if (base.length === 0) {
-        msg.textContent = "未找到该姓名，请检查输入或联系工作人员";
+        msg.textContent = "未找到该姓名，请检查输入是否为全名或联系工作人员";
         return;
       }
 
